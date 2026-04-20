@@ -1,0 +1,47 @@
+{
+    "name": "electron-counter-app",
+    "version": "1.0.3",
+    "description": "Counter App",
+    "author": "Mohanraj",
+    "main": "dist/main.js",
+    "scripts": {
+        "build": "tsc && cp src/index.html dist/index.html",
+        "start": "npm run build && electron .",
+        "snap": "npm run build && electron-builder --linux snap",
+        "win": "npm run build && electron-builder --win"
+    },
+    "build": {
+        "appId": "com.example.counter",
+        "productName": "CounterApp",
+        "files": [
+            "dist/**/*",
+            "package.json"
+        ],
+        "directories": {
+            "buildResources": "assets"
+        },
+        "linux": {
+            "target": [
+                "snap"
+            ],
+            "category": "Utility"
+        },
+        "win": {
+            "target": "nsis"
+        },
+        "publish": {
+            "provider": "github",
+            "owner": "Mohan1010raj",
+            "repo": "electron-counter-app"
+        }
+    },
+    "dependencies": {
+        "electron-updater": "^6.1.7"
+    },
+    "devDependencies": {
+        "copyfiles": "^2.4.1",
+        "electron": "^30.5.1",
+        "electron-builder": "^24.0.0",
+        "typescript": "^5.0.0"
+    }
+}
